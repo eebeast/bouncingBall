@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Animation</title>
+        <style>
+            .tooltip {
+                position: relative;
+                display: flex;
+                justify-content: center;
+                margin: 50px;
+            }
+
+            p {
+                position: absolute;
+                opacity: 0;
+                transition: all 200ms ease-in;
+            }
+
+            .btn:hover + p {
+                top: 10px;
+                border-radius: 4px;
+                padding: 4px 10px;
+                opacity: 1;
+                background-color: rgba(0, 0, 0, 0.2);
+            }
+
+            /* ball bounce */
+            .bounce {
+                height: 800px;
+                background-color: black;
+                position: relative;
+            }
+
+            .ball1 {
+                width: 200px;
+                filter: invert();
+                position: absolute;
+                top: 2%;
+            }
+
+            .bounce:hover .ball1 {
+                animation: 8s ease-in-out infinite bouncing;
+            }
+
+            @keyframes bouncing {
+                0% {
+                    transform: translateY(0);
+                }
+
+                8% {
+                    transform: translateY(600px) translateX(20px);
+                }
+
+                17% {
+                    transform: translateY(150px) translateX(40px);
+                }
+
+                27% {
+                    transform: translateY(590px) translateX(60px);
+                }
+
+                37% {
+                    transform: translateY(220px) translateX(80px);
+                }
+
+                48% {
+                    transform: translateY(580px) translateX(100px);
+                }
+
+                59% {
+                    transform: translateY(280px) translateX(120px);
+                }
+
+                70% {
+                    transform: translateY(570px) translateX(140px);
+                }
+
+                81% {
+                    transform: translateY(340px) translateX(160px);
+                }
+
+                92% {
+                    transform: translateY(570px) translateX(180px);
+                }
+
+                100% {
+                    transform: translateY(560px) translateX(184px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="tooltip">
+            <button class="btn">Hover Me</button>
+            <p>Now hover the playgroud.</p>
+        </div>
+
+        <div class="bounce">
+            <img class="ball1" src="./assets/animation.png" alt="football" />
+        </div>
+    </body>
+</html>
